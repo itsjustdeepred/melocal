@@ -120,7 +120,8 @@ class MelocalClient:
             ) as resp:
                 if resp.status != 200:
                     raise MelocalUnsupported(f"HTTP {resp.status}")
-                text = await resp.text()
+                # Scans reach any web server on the LAN, whatever its encoding.
+                text = await resp.text(errors="replace")
         except (aiohttp.ClientError, TimeoutError) as err:
             raise MelocalError(f"{self.host}: {err!r}") from err
         match = _ENVELOPE.search(text)
