@@ -221,3 +221,13 @@ def test_ata_temperatures():
     assert temps(0x80 - 7, 0x80 + 40) == (-3.5, 20.0)
     assert temps(0, 0, coarse=11) == (None, 21)
     assert temps(1, 0x80 + 40) == (None, 20.0)
+
+
+def test_atw_newer_modes_still_accept_commands():
+    frames = _state("atw").frames
+    frame = bytearray(frames[0x26])
+    frame[5 + 4], frame[5 + 6] = 7, 6
+    d = decode.decode_atw({**frames, 0x26: bytes(frame)})
+    assert (d["operation"], d["z1_mode"]) == ("heating_eco", "cool_curve")
+    packet = commands.atw_basic(commands.AtwSettings.from_data(d), commands.ATW_DHW_TEMP)
+    assert packet[5 + 6] == 6

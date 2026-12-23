@@ -144,7 +144,8 @@
           "heating": "Riscaldamento",
           "cooling": "Raffrescamento",
           "frost_protection": "Antigelo",
-          "legionella": "Antilegionella"
+          "legionella": "Antilegionella",
+          "heating_eco": "Riscaldamento eco"
         }
       },
       "z1_mode": {
@@ -154,7 +155,9 @@
           "heat_flow": "Risc. temp. mandata",
           "heat_curve": "Risc. curva climatica",
           "cool_room": "Raffr. temp. ambiente",
-          "cool_flow": "Raffr. temp. mandata"
+          "cool_flow": "Raffr. temp. mandata",
+          "dry_up": "Asciugatura massetto",
+          "cool_curve": "Raffr. curva climatica"
         }
       },
       "z2_mode": {
@@ -164,7 +167,9 @@
           "heat_flow": "Risc. temp. mandata",
           "heat_curve": "Risc. curva climatica",
           "cool_room": "Raffr. temp. ambiente",
-          "cool_flow": "Raffr. temp. mandata"
+          "cool_flow": "Raffr. temp. mandata",
+          "dry_up": "Asciugatura massetto",
+          "cool_curve": "Raffr. curva climatica"
         }
       },
       "dhw_mode": {
