@@ -138,7 +138,7 @@ SENSORS: tuple[MelocalSensorDescription, ...] = (
     enum("z1_mode", ATW_ZONE_MODE),
     enum("z2_mode", ATW_ZONE_MODE, exists_fn=_two_zones),
     enum("dhw_mode", ATW_DHW_MODE),
-    enum("heat_source", ATW_HEAT_SOURCE),
+    enum("heat_source", ATW_HEAT_SOURCE, exists_fn=_has("heat_source")),
     MelocalSensorDescription(
         key="flow_rate",
         translation_key="flow_rate",

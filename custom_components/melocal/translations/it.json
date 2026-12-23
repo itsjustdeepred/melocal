@@ -180,6 +180,7 @@
           "heatpump": "Pompa di calore",
           "screw_in_heater": "Resistenza a immersione",
           "electric_heater": "Resistenza elettrica",
+          "electric_and_screw_in_heater": "Resistenze a immersione ed elettrica",
           "boiler": "Caldaia"
         }
       },

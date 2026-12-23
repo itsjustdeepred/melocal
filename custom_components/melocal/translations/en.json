@@ -180,6 +180,7 @@
           "heatpump": "Heat pump",
           "screw_in_heater": "Immersion heater",
           "electric_heater": "Electric heater",
+          "electric_and_screw_in_heater": "Immersion and electric heaters",
           "boiler": "Boiler"
         }
       },
