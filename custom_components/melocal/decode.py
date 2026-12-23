@@ -15,6 +15,9 @@ ATW_ZONE_MODE = {0: "heat_room", 1: "heat_flow", 2: "heat_curve", 3: "cool_room"
 ATW_DHW_MODE = {0: "normal", 1: "eco"}
 ATW_HEAT_SOURCE = {0: "heatpump", 1: "screw_in_heater", 2: "electric_heater",
                    3: "electric_and_screw_in_heater", 4: "boiler"}
+# Letters of the fault code, by index (F1p, gekkekoe).
+ATW_FAULT_LETTER_1 = "AbEFJLPU"
+ATW_FAULT_LETTER_2 = "0123456789ABCDEFOHJLPU"
 
 # CN105 mode byte (SwiCago HeatPump): AUTO is 0x08, not 0 as in pymitsubishi; the unit
 # ignores 0 and keeps its previous mode. Above 0x08 the i-See flag is added.
@@ -44,6 +47,17 @@ def _bit(value: int, bit: int) -> bool:
     return bool(value & (1 << bit))
 
 
+def _fault_code(p: bytes) -> str:
+    """Fault code as on the controller, then the 4-digit check code: "L9 2000"."""
+    number = p[2:4].hex()
+    if number == "8000":
+        return "none"
+    first, second = p[4], p[5]
+    if not (first or second) or first >= len(ATW_FAULT_LETTER_1) or second >= len(ATW_FAULT_LETTER_2):
+        return number
+    return f"{ATW_FAULT_LETTER_1[first]}{ATW_FAULT_LETTER_2[second]} {number}"
+
+
 def decode_atw(frames: dict[int, bytes]) -> dict[str, Any]:
     s: dict[str, Any] = {}
 
@@ -57,9 +71,7 @@ def decode_atw(frames: dict[int, bytes]) -> dict[str, Any]:
     if p := payload(0x02):
         s["defrost"] = p[3] != 0
     if p := payload(0x03):
-        num = (p[2] << 8) | p[3]
-        s["fault_code"] = "none" if num == 0x8000 else (
-            f"{chr(p[4]) if p[4] > 0x20 else ''}{chr(p[5]) if p[5] > 0x20 else ''}{num}")
+        s["fault_code"] = _fault_code(p)
         s["refrigerant_error_code"] = p[1]
     if p := payload(0x04):
         s["compressor_frequency"] = p[1]
