@@ -64,6 +64,8 @@ class MelocalCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         self._clock_bad_readings = 0
         self._missed_polls = 0
         self._pending = PendingCommands()
+        # The command that set each value last, to tell when one is out of date.
+        self._newest: dict[str, object] = {}
 
     async def _async_update_data(self) -> dict[str, Any]:
         try:
@@ -121,6 +123,10 @@ class MelocalCoordinator(DataUpdateCoordinator[dict[str, Any]]):
     async def async_send_command(self, *packets: bytes, optimistic: dict[str, Any] | None = None) -> None:
         """Send SET packets, show the expected state at once, re-read shortly after."""
         _LOGGER.debug("%s: sending %s", self.client.host, [p.hex() for p in packets])
+        optimistic = optimistic or {}
+        this_command = object()
+        self._newest.update(dict.fromkeys(optimistic, this_command))
+        self._pending.supersede(optimistic)
         for attempt, delay in enumerate((*COMMAND_RETRY_DELAYS, None), start=1):
             try:
                 state = await self.client.async_send(*packets)
@@ -134,10 +140,12 @@ class MelocalCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                     "%s: command attempt %d failed (%s), retrying in %ds", self.client.host, attempt, err, delay
                 )
                 await asyncio.sleep(delay)
+                if any(self._newest[key] is not this_command for key in optimistic):
+                    _LOGGER.debug("%s: replaced by a newer command, not retried", self.client.host)
+                    return
         if attempt > 1:
             _LOGGER.info("%s: command sent at attempt %d", self.client.host, attempt)
-        if optimistic:
-            self._pending.add(packets, optimistic, time.monotonic())
+        self._pending.add(packets, optimistic, time.monotonic())
         self._apply(state)
 
     def _apply(self, state: AdapterState) -> None:
