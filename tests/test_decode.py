@@ -1,9 +1,14 @@
 """Decoder tests against captured adapter answers (no Home Assistant needed)."""
 
+import asyncio
 import importlib
 from pathlib import Path
 import sys
 import types
+
+import aiohttp
+from aiohttp import web
+from aiohttp.test_utils import TestServer
 
 ROOT = Path(__file__).parent.parent
 FIXTURES = Path(__file__).parent / "fixtures"
@@ -231,3 +236,20 @@ def test_atw_newer_modes_still_accept_commands():
     assert (d["operation"], d["z1_mode"]) == ("heating_eco", "cool_curve")
     packet = commands.atw_basic(commands.AtwSettings.from_data(d), commands.ATW_DHW_TEMP)
     assert packet[5 + 6] == 6
+
+
+def test_answer_of_another_web_server():
+    async def probe():
+        async def page(_request):
+            return web.Response(body=b"<html>\xe8\xff</html>")
+
+        app = web.Application()
+        app.router.add_post("/smart", page)
+        async with TestServer(app) as server, aiohttp.ClientSession() as session:
+            await api.MelocalClient(session, f"127.0.0.1:{server.port}").async_get_state()
+
+    try:
+        asyncio.run(probe())
+    except api.MelocalUnsupported:
+        return
+    raise AssertionError("expected MelocalUnsupported")
