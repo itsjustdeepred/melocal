@@ -187,3 +187,10 @@ def test_pending_commands_in_a_row():
     # Turning off replaces the command that turned on.
     pending.add((b"off",), {"power": False}, now=41)
     assert pending.expected == {"target_temp": 25.0, "power": False}
+
+
+def test_atw_heat_source():
+    # Captured while the boiler was heating (issue #2).
+    frame = bytes.fromhex("fc62027a100500000000000400000a000000000000ff")
+    assert api.checksum_ok(frame)
+    assert decode.decode_atw({0x05: frame})["heat_source"] == "boiler"
