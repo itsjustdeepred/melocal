@@ -182,8 +182,10 @@ def decode_ata(frames: dict[int, bytes]) -> dict[str, Any]:
         s["dehumidification_setting"] = d[17]
         s["power_saving"] = d[18] > 0
     if d := frames.get(0x03):
-        s["room_temp"] = half(d[11])
-        s["outside_temp"] = half(d[10]) if d[10] >= 0x80 else None
+        # Units without half degrees leave the first byte at 0, like target_temp above.
+        s["room_temp"] = half(d[11]) if d[11] else 10 + d[8]
+        # 0 and 1 mean no reading; below 0x80 are temperatures under 0 °C.
+        s["outside_temp"] = half(d[10]) if d[10] > 1 else None
         s["runtime"] = round(int.from_bytes(d[15:19], "big") / 60, 1)
     if d := frames.get(0x04):
         code = int.from_bytes(d[9:11], "big")
