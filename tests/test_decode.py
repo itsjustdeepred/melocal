@@ -208,3 +208,16 @@ def test_atw_fault_code():
     assert fault(0x1300, 7, 19) == "UL 1300"
     assert fault(0x2000) == "2000"
     assert fault(0x2000, 5, 200) == "2000"
+
+
+def test_ata_temperatures():
+    def temps(outside, room, coarse=0):
+        frame = bytearray(22)
+        frame[8], frame[10], frame[11] = coarse, outside, room
+        d = decode.decode_ata({0x03: bytes(frame)})
+        return d["outside_temp"], d["room_temp"]
+
+    assert temps(0x80 + 13, 0x80 + 43) == (6.5, 21.5)
+    assert temps(0x80 - 7, 0x80 + 40) == (-3.5, 20.0)
+    assert temps(0, 0, coarse=11) == (None, 21)
+    assert temps(1, 0x80 + 40) == (None, 20.0)
