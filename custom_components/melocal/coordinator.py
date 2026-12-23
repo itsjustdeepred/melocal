@@ -82,6 +82,9 @@ class MelocalCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 )
                 return self.data
             raise UpdateFailed(str(err)) from err
+        if self.data is None and not state.frames:
+            # Entities are created from the first data: wait until there is some.
+            raise UpdateFailed("the adapter has no data from the unit yet")
         if self._missed_polls:
             _LOGGER.debug("%s: back after %d missed polls", self.client.host, self._missed_polls)
             self._missed_polls = 0
