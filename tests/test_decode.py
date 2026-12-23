@@ -194,3 +194,17 @@ def test_atw_heat_source():
     frame = bytes.fromhex("fc62027a100500000000000400000a000000000000ff")
     assert api.checksum_ok(frame)
     assert decode.decode_atw({0x05: frame})["heat_source"] == "boiler"
+
+
+def test_atw_fault_code():
+    # Check codes from issue #3; the letter indexes follow the published tables,
+    # no frame has been captured during a fault yet.
+    def fault(code, first=0, second=0):
+        frame = bytes([0xFC, 0x62, 0x02, 0x7A, 0x10, 0x03, 0, *code.to_bytes(2, "big"), first, second])
+        return decode.decode_atw({0x03: frame.ljust(22, b"\0")})["fault_code"]
+
+    assert fault(0x8000) == "none"
+    assert fault(0x2000, 5, 9) == "L9 2000"
+    assert fault(0x1300, 7, 19) == "UL 1300"
+    assert fault(0x2000) == "2000"
+    assert fault(0x2000, 5, 200) == "2000"
