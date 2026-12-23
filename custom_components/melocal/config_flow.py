@@ -115,7 +115,7 @@ class MelocalConfigFlow(ConfigFlow, domain=DOMAIN):
                         data=_entry_data(other),
                     )
                 )
-            await self.async_set_unique_id(chosen.mac)
+            await self.async_set_unique_id(chosen.mac, raise_on_progress=False)
             self._abort_if_unique_id_configured(updates={CONF_HOST: chosen.host})
             return self.async_create_entry(title=_title(chosen), data=_entry_data(chosen))
 
@@ -143,7 +143,7 @@ class MelocalConfigFlow(ConfigFlow, domain=DOMAIN):
             if found is None:
                 errors["base"] = "cannot_connect"
             else:
-                await self.async_set_unique_id(found.mac)
+                await self.async_set_unique_id(found.mac, raise_on_progress=False)
                 self._abort_if_unique_id_configured(updates={CONF_HOST: found.host})
                 return self.async_create_entry(title=_title(found), data=_entry_data(found))
         return self.async_show_form(
