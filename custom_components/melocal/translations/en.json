@@ -144,7 +144,8 @@
           "heating": "Heating",
           "cooling": "Cooling",
           "frost_protection": "Frost protection",
-          "legionella": "Legionella prevention"
+          "legionella": "Legionella prevention",
+          "heating_eco": "Heating, eco"
         }
       },
       "z1_mode": {
@@ -154,7 +155,9 @@
           "heat_flow": "Heat, flow temperature",
           "heat_curve": "Heat, compensation curve",
           "cool_room": "Cool, room temperature",
-          "cool_flow": "Cool, flow temperature"
+          "cool_flow": "Cool, flow temperature",
+          "dry_up": "Dry-up",
+          "cool_curve": "Cool, compensation curve"
         }
       },
       "z2_mode": {
@@ -164,7 +167,9 @@
           "heat_flow": "Heat, flow temperature",
           "heat_curve": "Heat, compensation curve",
           "cool_room": "Cool, room temperature",
-          "cool_flow": "Cool, flow temperature"
+          "cool_flow": "Cool, flow temperature",
+          "dry_up": "Dry-up",
+          "cool_curve": "Cool, compensation curve"
         }
       },
       "dhw_mode": {

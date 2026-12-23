@@ -34,8 +34,10 @@ class MelocalZoneControl(MelocalEntity, SelectEntity):
 
     @property
     def options(self) -> list[str]:
-        # No compensation curve in cooling.
-        return ["room", "flow", "curve"] if self._heating else ["room", "flow"]
+        # In cooling the compensation curve is offered only to units already using it.
+        if self._heating or self.native_data == "cool_curve":
+            return ["room", "flow", "curve"]
+        return ["room", "flow"]
 
     @property
     def current_option(self) -> str | None:

@@ -56,6 +56,7 @@ ZONE_MODES = {
     (HVACMode.HEAT, "curve"): "heat_curve",
     (HVACMode.COOL, "room"): "cool_room",
     (HVACMode.COOL, "flow"): "cool_flow",
+    (HVACMode.COOL, "curve"): "cool_curve",
 }
 
 
@@ -200,7 +201,8 @@ class MelocalEcodanZone(_Climate):
 
     @property
     def _control(self) -> str:
-        return self._mode.split("_", 1)[1]
+        # Dry-up runs its own temperature programme: no target either.
+        return "curve" if self._mode == "dry_up" else self._mode.split("_", 1)[1]
 
     @property
     def hvac_modes(self) -> list[HVACMode]:
@@ -224,7 +226,7 @@ class MelocalEcodanZone(_Climate):
         if not self._data.get("power"):
             return HVACAction.OFF
         operation = self._data.get("operation")
-        if operation == "heating":
+        if operation in ("heating", "heating_eco"):
             return HVACAction.HEATING
         if operation == "cooling":
             return HVACAction.COOLING
@@ -256,7 +258,7 @@ class MelocalEcodanZone(_Climate):
 
     async def async_set_hvac_mode(self, hvac_mode: HVACMode) -> None:
         control = self._control
-        if hvac_mode == HVACMode.COOL and control == "curve":
+        if hvac_mode == HVACMode.COOL and control == "curve" and self._mode != "cool_curve":
             control = "flow"
         new_mode = ZONE_MODES[(hvac_mode, control)]
         settings = AtwSettings.from_data(self._data)

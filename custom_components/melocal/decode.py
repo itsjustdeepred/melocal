@@ -10,8 +10,10 @@ from __future__ import annotations
 
 from typing import Any
 
-ATW_OPERATION = {0: "off", 1: "dhw", 2: "heating", 3: "cooling", 5: "frost_protection", 6: "legionella"}
-ATW_ZONE_MODE = {0: "heat_room", 1: "heat_flow", 2: "heat_curve", 3: "cool_room", 4: "cool_flow"}
+ATW_OPERATION = {0: "off", 1: "dhw", 2: "heating", 3: "cooling", 5: "frost_protection", 6: "legionella",
+                 7: "heating_eco"}
+ATW_ZONE_MODE = {0: "heat_room", 1: "heat_flow", 2: "heat_curve", 3: "cool_room", 4: "cool_flow",
+                 5: "dry_up", 6: "cool_curve"}
 ATW_DHW_MODE = {0: "normal", 1: "eco"}
 ATW_HEAT_SOURCE = {0: "heatpump", 1: "screw_in_heater", 2: "electric_heater",
                    3: "electric_and_screw_in_heater", 4: "boiler"}
