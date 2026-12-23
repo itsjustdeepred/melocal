@@ -156,3 +156,34 @@ def test_ata_auto_mode_byte():
         frame[9] = raw
         d = decode.decode_ata({0x02: bytes(frame)})
         assert (d["mode"], d["i_see_sensor"]) == (mode, i_see)
+
+
+def test_pending_command_confirmed_or_sent_again():
+    pending = _load("pending").PendingCommands()
+    pending.add((b"off",), {"power": False}, now=0)
+    assert pending.wrong({"power": True}) == {"power": False}
+    assert pending.time_left(5) > 0
+    assert pending.time_left(35) < 0
+    assert pending.take_resend(35) == [(b"off",)]
+    assert pending.time_left(40) > 0
+    assert pending.take_resend(70) == [(b"off",)]
+    assert pending.take_resend(105) == []  # given up
+    assert pending.wrong({"power": True}) == {}
+
+    pending.add((b"off",), {"power": False}, now=200)
+    assert pending.wrong({"power": False}) == {}
+    assert pending.wrong({"power": True}) == {}  # changed later, not by us
+
+
+def test_pending_commands_in_a_row():
+    pending = _load("pending").PendingCommands()
+    pending.add((b"heat",), {"power": True, "mode": "heat"}, now=0)
+    pending.add((b"25",), {"target_temp": 25.0}, now=1)
+    assert pending.expected == {"power": True, "mode": "heat", "target_temp": 25.0}
+    # The first one got lost: it goes out again, and the second after it.
+    old = {"power": False, "mode": "cool", "target_temp": 25.0}
+    assert pending.wrong(old) == {"power": True, "mode": "heat"}
+    assert pending.take_resend(40) == [(b"heat",), (b"25",)]
+    # Turning off replaces the command that turned on.
+    pending.add((b"off",), {"power": False}, now=41)
+    assert pending.expected == {"target_temp": 25.0, "power": False}
