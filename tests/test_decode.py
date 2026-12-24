@@ -216,6 +216,33 @@ def test_atw_fault_code():
     assert fault(0x2000, 5, 200) == "2000"
 
 
+def test_atw_fault_logged_once():
+    def update(log, code, first=0, second=0, refrigerant=0):
+        # Made-up frames, not captured ones.
+        frame = bytes([0xFC, 0x62, 0x02, 0x7A, 0x10, 0x03, refrigerant, *code.to_bytes(2, "big"), first, second])
+        frame = frame.ljust(22, b"\0")
+        return log.update(frame, decode.decode_atw({0x03: frame})["fault_code"])
+
+    fault_log = _load("fault_log")
+    log = fault_log.FaultLog()
+    assert update(log, 0x8000) is None  # no fault at startup
+    assert update(log, 0x2000, 5, 9) == (
+        "fault L9 2000 (0x03 frame: fc62027a100300200005090000000000000000000000, MELCloud-style code: 1000169)"
+    )
+    assert update(log, 0x2000, 5, 9) is None
+    assert update(log, 0x2000, 5, 9, refrigerant=1) is None  # same fault, another byte changed
+    message = update(log, 0x1300, 7, 19)  # one fault replaces another
+    assert "fault UL 1300 " in message and message.endswith("code: 1000243)")
+    assert update(log, 0x8000) is None  # cleared
+    assert update(log, 0x1300, 7, 19) == message
+
+    # Each unit has its own log; a fault already there at startup is reported.
+    assert update(fault_log.FaultLog(), 0x1300, 7, 19) == message
+    # Without letters, or outside the tables, the frame is still worth having.
+    assert update(log, 0x2000).startswith("fault 2000 ")
+    assert update(log, 0x2000, 5, 200).startswith("fault 2000 ")
+
+
 def test_ata_temperatures():
     def temps(outside, room, coarse=0):
         frame = bytearray(22)

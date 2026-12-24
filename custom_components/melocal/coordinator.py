@@ -22,6 +22,7 @@ from .api import KIND_ATW, AdapterState, MelocalClient, MelocalError, MelocalUns
 from .const import CONF_KIND, CONF_SCAN_INTERVAL, DEFAULT_SCAN_INTERVAL, DOMAIN
 from .decode import decode_ata, decode_atw
 from .estimator import EnergyRateEstimator
+from .fault_log import FaultLog
 from .pending import VERIFY_TIME, PendingCommands
 
 _LOGGER = logging.getLogger(__name__)
@@ -60,6 +61,7 @@ class MelocalCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         self.adapter: AdapterState | None = None
         self._frames: dict[int, bytes] = {}
         self._estimator = EnergyRateEstimator()
+        self._fault_log = FaultLog()
         self._clock_offset: int | None = None
         self._clock_bad_readings = 0
         self._missed_polls = 0
@@ -167,6 +169,7 @@ class MelocalCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         self._frames.update(state.frames)
         if self.kind == KIND_ATW:
             data = decode_atw(self._frames)
+            self._log_fault(data)
             self._add_atw_derived(data)
             self._add_clock_offset(state, data)
         else:
@@ -175,6 +178,11 @@ class MelocalCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         data["adapter_firmware"] = state.app_version
         data["adapter_timestamp"] = state.timestamp
         return data
+
+    def _log_fault(self, data: dict[str, Any]) -> None:
+        frame = self._frames.get(0x03)
+        if frame and (message := self._fault_log.update(frame, data["fault_code"])):
+            _LOGGER.warning("%s: %s", self.client.host, message)
 
     def _add_clock_offset(self, state: AdapterState, data: dict[str, Any]) -> None:
         """Minutes the FTC clock is ahead (+) or behind (-) Home Assistant's local time."""
