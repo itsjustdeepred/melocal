@@ -19,7 +19,7 @@ ATW_HEAT_SOURCE = {0: "heatpump", 1: "screw_in_heater", 2: "electric_heater",
                    3: "electric_and_screw_in_heater", 4: "boiler"}
 # Letters of the fault code, by index (F1p, gekkekoe).
 ATW_FAULT_LETTER_1 = "AbEFJLPU"
-ATW_FAULT_LETTER_2 = "0123456789ABCDEFOHJLPU"
+ATW_FAULT_LETTER_2 = "0123456789ABCDEF0HJLPU"
 
 # CN105 mode byte (SwiCago HeatPump): AUTO is 0x08, not 0 as in pymitsubishi; the unit
 # ignores 0 and keeps its previous mode. Above 0x08 the i-See flag is added.
