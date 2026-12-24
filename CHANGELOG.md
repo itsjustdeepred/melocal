@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.6
+
+### Added
+- Ecodan: each new fault is written once to the Home Assistant log, with the raw frame, the decoded code and MELCloud's own code, so that a real fault can be reported exactly. Nothing is logged without a fault. Contributed by @bignooz (#4).
+
+### Fixed
+- Ecodan: fault codes ending in zero are shown with the digit (`E0`, `J0`), not with the letter O. Reported by @bignooz (#3).
+
 ## 1.0.5
 
 ### Fixed
