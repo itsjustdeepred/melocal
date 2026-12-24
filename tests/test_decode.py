@@ -211,6 +211,7 @@ def test_atw_fault_code():
     assert fault(0x8000) == "none"
     assert fault(0x2000, 5, 9) == "L9 2000"
     assert fault(0x1300, 7, 19) == "UL 1300"
+    assert fault(0x2000, 2, 16) == "E0 2000"  # a made-up pair: the digit 0, not the letter O
     assert fault(0x2000) == "2000"
     assert fault(0x2000, 5, 200) == "2000"
 
