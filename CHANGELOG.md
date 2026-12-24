@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.0.5
+
+### Fixed
+- Air conditioner temperatures below 0 °C are read correctly.
+- A requested value stays on screen while the unit works on the command, and every command is checked and sent again if the unit did not apply it. A newer command replaces an older one.
+- Short dropouts of the Wi-Fi adapter no longer make the entities unavailable.
+- Air conditioners: AUTO mode is sent as the unit expects it.
+- Ecodan: the fault code is shown as on the controller, heat source 4 is read as the boiler, and the heating eco, dry-up and cooling curve modes are known.
+- The network scan goes on when a host answers in another encoding, and a discovered unit can be added by hand.
+- Entities are created only once the unit's data has arrived.
+
 ## 1.0.0
 
 First public release.
