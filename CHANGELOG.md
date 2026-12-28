@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.7
+
+### Added
+- French translation: setup, entity names and states, and the controller clock warning. Contributed by @bignooz (#7).
+
 ## 1.0.6
 
 ### Added

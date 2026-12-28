@@ -18,7 +18,7 @@ Home Assistant talks to the adapter directly on your LAN (TCP port 80). No MELCl
 - **Air-to-air air conditioners**: full climate control and instantaneous power in W
 - Works alongside the MELCloud app: the adapter's cloud setting is never changed
 - **Clock watchdog** for the Ecodan controller clock
-- English and Italian translations
+- English, French and Italian translations
 
 ## Configuration
 
