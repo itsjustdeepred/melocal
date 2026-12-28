@@ -17,7 +17,7 @@
 
 </div>
 
-Local, cloud-free control of Mitsubishi Electric heat pumps and air conditioners through their MELCloud Wi-Fi adapter (MAC-5xxIF-E family). No MELCloud account, no internet connection: Home Assistant talks to the adapter directly on your LAN.
+Local, cloud-free control of Mitsubishi Electric heat pumps and air conditioners through their MELCloud Wi-Fi adapter (MAC-5xxIF-E family, except the MAC-597). No MELCloud account, no internet connection: Home Assistant talks to the adapter directly on your LAN.
 
 > **Note**: This is an independent interoperability project, not affiliated with or endorsed by Mitsubishi Electric. The adapter's local API is undocumented; see [Credits](#credits) for the open-source work it builds on.
 
@@ -39,6 +39,8 @@ Local, cloud-free control of Mitsubishi Electric heat pumps and air conditioners
 | ---- | ------- | ------- |
 | Ecodan air-to-water heat pump (FTC controller) | ✅ | ✅ |
 | Air-to-air air conditioner | ✅ | ✅ |
+
+**Not supported: MAC-597IF-E and MAC-597IFB-E.** Owners of this newer adapter report that it has no open TCP port, so there is no local API for MELocal to talk to ([#5](https://github.com/itsjustdeepred/melocal/issues/5)).
 
 ## Installation
 
@@ -133,6 +135,7 @@ Verified on real units: air conditioner power / mode / target temperature, Ecoda
 - Check that Home Assistant can reach the adapter on TCP port 80 (firewall / VLAN rules)
 - Scan the network the adapter is on, not only the one Home Assistant is on
 - Try adding the adapter by IP address
+- Check the adapter model: the MAC-597 is [not supported](#supported-units)
 
 ### Entities Unavailable
 
