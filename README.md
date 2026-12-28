@@ -31,7 +31,7 @@ Local, cloud-free control of Mitsubishi Electric heat pumps and air conditioners
 - **Cloud Friendly**: The adapter keeps working with the MELCloud app; MELocal never changes its cloud setting
 - **Energy Dashboard Ready**: Cumulative energy counters are `total_increasing`
 - **Clock Watchdog**: Raises a Repairs warning when the Ecodan controller clock drifts from Home Assistant's time (e.g. a missed daylight-saving change) and clears it once fixed
-- **Translations**: English and Italian
+- **Translations**: English, French and Italian
 
 ## Supported Units
 
