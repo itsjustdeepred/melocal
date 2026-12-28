@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.8
+
+### Added
+- German, Portuguese and Spanish translations: setup, entity names and states, and the controller clock warning.
+
 ## 1.0.7
 
 ### Added

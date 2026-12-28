@@ -1,0 +1,484 @@
+{
+  "config": {
+    "flow_title": "{name} ({host})",
+    "step": {
+      "user": {
+        "title": "MELocal",
+        "description": "Busca los adaptadores Wi-Fi MELCloud de Mitsubishi Electric en tu red y los lee en local, sin pasar por la nube.",
+        "menu_options": {
+          "scan": "Buscar en la red",
+          "manual": "Introducir una dirección IP"
+        }
+      },
+      "scan": {
+        "title": "Buscar en la red",
+        "description": "Redes en las que buscar, separadas por comas (CIDR, p. ej. 192.168.1.0/24). Los adaptadores de otra VLAN deben ser accesibles desde Home Assistant por el puerto TCP 80.",
+        "data": {
+          "networks": "Redes"
+        }
+      },
+      "pick": {
+        "title": "Unidades encontradas",
+        "description": "Unidades nuevas encontradas: {count}. Elige la que quieres añadir ahora; las demás aparecerán entre los dispositivos descubiertos.",
+        "data": {
+          "mac": "Unidad"
+        }
+      },
+      "manual": {
+        "title": "Añadir por dirección IP",
+        "data": {
+          "host": "Dirección IP"
+        }
+      },
+      "discovery_confirm": {
+        "description": "¿Añadir {name} en {host}?"
+      }
+    },
+    "error": {
+      "invalid_networks": "Lista de redes no válida (4096 direcciones como máximo en total).",
+      "no_devices_found": "No se ha encontrado ningún adaptador.",
+      "no_new_devices": "Todos los adaptadores encontrados ya están configurados.",
+      "cannot_connect": "Ningún adaptador compatible ha respondido en esta dirección."
+    },
+    "abort": {
+      "already_configured": "Esta unidad ya está configurada (se ha actualizado su dirección IP)."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "scan_interval": "Intervalo de consulta (segundos)"
+        }
+      }
+    }
+  },
+  "issues": {
+    "controller_clock": {
+      "title": "{name}: el reloj del controlador se desvía {offset} minutos",
+      "description": "El reloj del controlador Ecodan difiere {offset} minutos de la hora de Home Assistant. Suele ocurrir cuando empieza o termina el horario de verano y el ajuste del horario de verano del controlador es manual.\n\nEn el mando principal de la unidad, ve a **Menú → Ajustes iniciales** y activa o desactiva el horario de verano (o corrige la fecha y la hora). Este aviso desaparece por sí solo cuando el reloj vuelve a estar en hora."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "outside_temp": {
+        "name": "Temperatura exterior"
+      },
+      "z1_room_temp": {
+        "name": "Temperatura ambiente zona 1"
+      },
+      "z2_room_temp": {
+        "name": "Temperatura ambiente zona 2"
+      },
+      "flow_temp": {
+        "name": "Temperatura de impulsión"
+      },
+      "return_temp": {
+        "name": "Temperatura de retorno"
+      },
+      "dhw_tank_temp": {
+        "name": "Temperatura del depósito de ACS"
+      },
+      "dhw_secondary_temp": {
+        "name": "Temperatura secundaria de ACS"
+      },
+      "z1_flow_temp": {
+        "name": "Temperatura de impulsión zona 1"
+      },
+      "z1_return_temp": {
+        "name": "Temperatura de retorno zona 1"
+      },
+      "z2_flow_temp": {
+        "name": "Temperatura de impulsión zona 2"
+      },
+      "z2_return_temp": {
+        "name": "Temperatura de retorno zona 2"
+      },
+      "boiler_flow_temp": {
+        "name": "Temperatura de impulsión de la caldera"
+      },
+      "boiler_return_temp": {
+        "name": "Temperatura de retorno de la caldera"
+      },
+      "mixing_tank_temp": {
+        "name": "Temperatura del depósito de mezcla"
+      },
+      "refrigerant_liquid_temp": {
+        "name": "Temperatura del refrigerante líquido"
+      },
+      "condensing_temp": {
+        "name": "Temperatura de condensación"
+      },
+      "z1_room_temp_target": {
+        "name": "Consigna de ambiente zona 1"
+      },
+      "z1_flow_temp_target": {
+        "name": "Consigna de impulsión zona 1"
+      },
+      "z2_room_temp_target": {
+        "name": "Consigna de ambiente zona 2"
+      },
+      "z2_flow_temp_target": {
+        "name": "Consigna de impulsión zona 2"
+      },
+      "dhw_temp_target": {
+        "name": "Consigna de ACS"
+      },
+      "legionella_temp": {
+        "name": "Temperatura antilegionela"
+      },
+      "max_flow_temp": {
+        "name": "Temperatura máxima de impulsión"
+      },
+      "min_flow_temp": {
+        "name": "Temperatura mínima de impulsión"
+      },
+      "dhw_temp_drop": {
+        "name": "Caída de temperatura de ACS"
+      },
+      "operation": {
+        "name": "Funcionamiento",
+        "state": {
+          "off": "Apagado",
+          "dhw": "Agua caliente",
+          "heating": "Calefacción",
+          "cooling": "Refrigeración",
+          "frost_protection": "Protección antihielo",
+          "legionella": "Antilegionela",
+          "heating_eco": "Calefacción, eco"
+        }
+      },
+      "z1_mode": {
+        "name": "Modo zona 1",
+        "state": {
+          "heat_room": "Calefacción, temperatura ambiente",
+          "heat_flow": "Calefacción, temperatura de impulsión",
+          "heat_curve": "Calefacción, curva de compensación",
+          "cool_room": "Refrigeración, temperatura ambiente",
+          "cool_flow": "Refrigeración, temperatura de impulsión",
+          "dry_up": "Secado de solera",
+          "cool_curve": "Refrigeración, curva de compensación"
+        }
+      },
+      "z2_mode": {
+        "name": "Modo zona 2",
+        "state": {
+          "heat_room": "Calefacción, temperatura ambiente",
+          "heat_flow": "Calefacción, temperatura de impulsión",
+          "heat_curve": "Calefacción, curva de compensación",
+          "cool_room": "Refrigeración, temperatura ambiente",
+          "cool_flow": "Refrigeración, temperatura de impulsión",
+          "dry_up": "Secado de solera",
+          "cool_curve": "Refrigeración, curva de compensación"
+        }
+      },
+      "dhw_mode": {
+        "name": "Modo de agua caliente",
+        "state": {
+          "normal": "Normal",
+          "eco": "Eco"
+        }
+      },
+      "heat_source": {
+        "name": "Fuente de calor",
+        "state": {
+          "heatpump": "Bomba de calor",
+          "screw_in_heater": "Resistencia de inmersión",
+          "electric_heater": "Resistencia eléctrica",
+          "electric_and_screw_in_heater": "Resistencias de inmersión y eléctrica",
+          "boiler": "Caldera"
+        }
+      },
+      "flow_rate": {
+        "name": "Caudal"
+      },
+      "heat_output": {
+        "name": "Potencia calorífica (declarada)"
+      },
+      "thermal_power": {
+        "name": "Potencia térmica (calculada)"
+      },
+      "power_consumption_estimated": {
+        "name": "Potencia consumida (estimada)"
+      },
+      "pump_speed": {
+        "name": "Velocidad de la bomba"
+      },
+      "mixing_valve_step": {
+        "name": "Posición de la válvula mezcladora"
+      },
+      "consumed_heating_day": {
+        "name": "Energía consumida en calefacción (último día)"
+      },
+      "consumed_cooling_day": {
+        "name": "Energía consumida en refrigeración (último día)"
+      },
+      "consumed_dhw_day": {
+        "name": "Energía consumida en ACS (último día)"
+      },
+      "delivered_heating_day": {
+        "name": "Energía producida en calefacción (último día)"
+      },
+      "delivered_cooling_day": {
+        "name": "Energía producida en refrigeración (último día)"
+      },
+      "delivered_dhw_day": {
+        "name": "Energía producida en ACS (último día)"
+      },
+      "cop_heating_day": {
+        "name": "COP de calefacción (último día)"
+      },
+      "cop_cooling_day": {
+        "name": "EER de refrigeración (último día)"
+      },
+      "cop_dhw_day": {
+        "name": "COP de ACS (último día)"
+      },
+      "energy_day": {
+        "name": "Día del informe de energía"
+      },
+      "fault_code": {
+        "name": "Código de avería"
+      },
+      "controller_time": {
+        "name": "Reloj del controlador"
+      },
+      "controller_clock_offset": {
+        "name": "Desfase del reloj del controlador"
+      },
+      "room_temp": {
+        "name": "Temperatura ambiente"
+      },
+      "target_temp": {
+        "name": "Temperatura de consigna"
+      },
+      "mode": {
+        "name": "Modo",
+        "state": {
+          "auto": "Automático",
+          "heat": "Calor",
+          "dry": "Deshumidificación",
+          "cool": "Frío",
+          "fan_only": "Solo ventilador"
+        }
+      },
+      "fan_speed": {
+        "name": "Velocidad del ventilador",
+        "state": {
+          "auto": "Automático",
+          "speed_1": "1",
+          "speed_2": "2",
+          "speed_3": "3",
+          "speed_4": "4",
+          "full": "Máxima"
+        }
+      },
+      "vane_vertical": {
+        "name": "Lama vertical",
+        "state": {
+          "auto": "Automático",
+          "position_1": "1",
+          "position_2": "2",
+          "position_3": "3",
+          "position_4": "4",
+          "position_5": "5",
+          "swing": "Oscilación"
+        }
+      },
+      "vane_horizontal": {
+        "name": "Lama horizontal",
+        "state": {
+          "auto": "Automático",
+          "far_left": "Totalmente a la izquierda",
+          "left": "Izquierda",
+          "center": "Centro",
+          "right": "Derecha",
+          "far_right": "Totalmente a la derecha",
+          "left_center": "Izquierda-centro",
+          "center_right": "Centro-derecha",
+          "left_right": "Izquierda-derecha",
+          "left_center_right": "Izquierda-centro-derecha",
+          "swing": "Oscilación"
+        }
+      },
+      "auto_mode": {
+        "name": "Estado del modo automático",
+        "state": {
+          "off": "Apagado",
+          "switching": "Cambiando",
+          "auto_heating": "Calefacción",
+          "auto_cooling": "Refrigeración"
+        }
+      },
+      "power_consumption": {
+        "name": "Potencia consumida"
+      },
+      "dehumidification_setting": {
+        "name": "Ajuste de deshumidificación"
+      },
+      "error_code": {
+        "name": "Código de error"
+      },
+      "energy_consumed_total": {
+        "name": "Energía consumida"
+      },
+      "compressor_frequency": {
+        "name": "Frecuencia del compresor"
+      },
+      "runtime": {
+        "name": "Horas de funcionamiento"
+      },
+      "rssi": {
+        "name": "Señal Wi-Fi"
+      },
+      "adapter_firmware": {
+        "name": "Firmware del adaptador"
+      }
+    },
+    "binary_sensor": {
+      "power": {
+        "name": "Encendido"
+      },
+      "compressor": {
+        "name": "Compresor"
+      },
+      "defrost": {
+        "name": "Desescarche"
+      },
+      "booster_heater_1": {
+        "name": "Resistencia de apoyo 1"
+      },
+      "booster_heater_2": {
+        "name": "Resistencia de apoyo 2"
+      },
+      "immersion_heater": {
+        "name": "Resistencia de inmersión"
+      },
+      "water_pump_1": {
+        "name": "Bomba de agua 1"
+      },
+      "water_pump_2": {
+        "name": "Bomba de agua 2"
+      },
+      "water_pump_3": {
+        "name": "Bomba de agua 3"
+      },
+      "water_pump_4": {
+        "name": "Bomba de agua 4"
+      },
+      "three_way_valve": {
+        "name": "Válvula de 3 vías"
+      },
+      "three_way_valve_2": {
+        "name": "Válvula de 3 vías 2"
+      },
+      "in1_thermostat": {
+        "name": "Demanda del termostato IN1"
+      },
+      "in5_thermostat": {
+        "name": "Demanda del termostato IN5"
+      },
+      "in6_thermostat": {
+        "name": "Demanda del termostato IN6"
+      },
+      "dhw_forced": {
+        "name": "Agua caliente forzada"
+      },
+      "holiday": {
+        "name": "Modo vacaciones"
+      },
+      "prohibit_dhw": {
+        "name": "Agua caliente bloqueada"
+      },
+      "prohibit_heating_z1": {
+        "name": "Calefacción bloqueada zona 1"
+      },
+      "prohibit_cooling_z1": {
+        "name": "Refrigeración bloqueada zona 1"
+      },
+      "server_control": {
+        "name": "Control por servidor"
+      },
+      "controller_clock_out_of_sync": {
+        "name": "Reloj del controlador desincronizado"
+      },
+      "operating": {
+        "name": "En funcionamiento"
+      },
+      "power_saving": {
+        "name": "Ahorro de energía"
+      },
+      "i_see_sensor": {
+        "name": "Sensor i-See"
+      }
+    },
+    "climate": {
+      "air_conditioner": {
+        "state_attributes": {
+          "fan_mode": {
+            "state": {
+              "auto": "Automático",
+              "speed_1": "1",
+              "speed_2": "2",
+              "speed_3": "3",
+              "speed_4": "4",
+              "full": "Máxima"
+            }
+          },
+          "swing_mode": {
+            "state": {
+              "auto": "Automático",
+              "position_1": "1",
+              "position_2": "2",
+              "position_3": "3",
+              "position_4": "4",
+              "position_5": "5",
+              "swing": "Oscilación"
+            }
+          },
+          "swing_horizontal_mode": {
+            "state": {
+              "auto": "Automático",
+              "far_left": "Totalmente a la izquierda",
+              "left": "Izquierda",
+              "center": "Centro",
+              "right": "Derecha",
+              "far_right": "Totalmente a la derecha",
+              "left_center": "Izquierda-centro",
+              "center_right": "Centro-derecha",
+              "left_right": "Izquierda-derecha",
+              "left_center_right": "Izquierda-centro-derecha",
+              "swing": "Oscilación"
+            }
+          }
+        }
+      },
+      "zone_1": {
+        "name": "Zona 1"
+      }
+    },
+    "water_heater": {
+      "hot_water": {
+        "name": "Agua caliente"
+      }
+    },
+    "switch": {
+      "dhw_forced": {
+        "name": "Agua caliente forzada"
+      },
+      "system_power": {
+        "name": "Encendido del sistema"
+      }
+    },
+    "select": {
+      "z1_control": {
+        "name": "Control de la zona 1",
+        "state": {
+          "room": "Temperatura ambiente",
+          "flow": "Temperatura de impulsión",
+          "curve": "Curva de compensación"
+        }
+      }
+    }
+  }
+}

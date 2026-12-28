@@ -1,0 +1,484 @@
+{
+  "config": {
+    "flow_title": "{name} ({host})",
+    "step": {
+      "user": {
+        "title": "MELocal",
+        "description": "Findet die MELCloud-WLAN-Adapter von Mitsubishi Electric in deinem Netzwerk und liest sie lokal aus, ohne Cloud.",
+        "menu_options": {
+          "scan": "Netzwerk durchsuchen",
+          "manual": "IP-Adresse eingeben"
+        }
+      },
+      "scan": {
+        "title": "Netzwerk durchsuchen",
+        "description": "Zu durchsuchende Netzwerke, durch Kommas getrennt (CIDR, z. B. 192.168.1.0/24). Adapter in einem anderen VLAN müssen von Home Assistant aus über TCP-Port 80 erreichbar sein.",
+        "data": {
+          "networks": "Netzwerke"
+        }
+      },
+      "pick": {
+        "title": "Gefundene Geräte",
+        "description": "Neue Geräte gefunden: {count}. Wähle das Gerät, das jetzt hinzugefügt werden soll; die anderen erscheinen unter den entdeckten Geräten.",
+        "data": {
+          "mac": "Gerät"
+        }
+      },
+      "manual": {
+        "title": "Über IP-Adresse hinzufügen",
+        "data": {
+          "host": "IP-Adresse"
+        }
+      },
+      "discovery_confirm": {
+        "description": "{name} unter {host} hinzufügen?"
+      }
+    },
+    "error": {
+      "invalid_networks": "Ungültige Netzwerkliste (insgesamt höchstens 4096 Adressen).",
+      "no_devices_found": "Kein Adapter gefunden.",
+      "no_new_devices": "Alle gefundenen Adapter sind bereits eingerichtet.",
+      "cannot_connect": "Unter dieser Adresse hat kein unterstützter Adapter geantwortet."
+    },
+    "abort": {
+      "already_configured": "Dieses Gerät ist bereits eingerichtet (seine IP-Adresse wurde aktualisiert)."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "scan_interval": "Abfrageintervall (Sekunden)"
+        }
+      }
+    }
+  },
+  "issues": {
+    "controller_clock": {
+      "title": "{name}: Die Uhr des Reglers weicht um {offset} Minuten ab",
+      "description": "Die Uhr des Ecodan-Reglers weicht um {offset} Minuten von der Zeit in Home Assistant ab. Das passiert meist bei Beginn oder Ende der Sommerzeit, wenn die Sommerzeit am Regler von Hand eingestellt wird.\n\nGehe an der Hauptfernbedienung des Geräts zu **Menü → Grundeinstellungen** und schalte die Sommerzeit ein oder aus (oder korrigiere Datum und Uhrzeit). Diese Warnung verschwindet von selbst, sobald die Uhr wieder richtig geht."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "outside_temp": {
+        "name": "Außentemperatur"
+      },
+      "z1_room_temp": {
+        "name": "Raumtemperatur Zone 1"
+      },
+      "z2_room_temp": {
+        "name": "Raumtemperatur Zone 2"
+      },
+      "flow_temp": {
+        "name": "Vorlauftemperatur"
+      },
+      "return_temp": {
+        "name": "Rücklauftemperatur"
+      },
+      "dhw_tank_temp": {
+        "name": "Warmwasserspeichertemperatur"
+      },
+      "dhw_secondary_temp": {
+        "name": "Warmwasser-Sekundärtemperatur"
+      },
+      "z1_flow_temp": {
+        "name": "Vorlauftemperatur Zone 1"
+      },
+      "z1_return_temp": {
+        "name": "Rücklauftemperatur Zone 1"
+      },
+      "z2_flow_temp": {
+        "name": "Vorlauftemperatur Zone 2"
+      },
+      "z2_return_temp": {
+        "name": "Rücklauftemperatur Zone 2"
+      },
+      "boiler_flow_temp": {
+        "name": "Vorlauftemperatur Heizkessel"
+      },
+      "boiler_return_temp": {
+        "name": "Rücklauftemperatur Heizkessel"
+      },
+      "mixing_tank_temp": {
+        "name": "Mischspeichertemperatur"
+      },
+      "refrigerant_liquid_temp": {
+        "name": "Temperatur des flüssigen Kältemittels"
+      },
+      "condensing_temp": {
+        "name": "Kondensationstemperatur"
+      },
+      "z1_room_temp_target": {
+        "name": "Raum-Solltemperatur Zone 1"
+      },
+      "z1_flow_temp_target": {
+        "name": "Vorlauf-Solltemperatur Zone 1"
+      },
+      "z2_room_temp_target": {
+        "name": "Raum-Solltemperatur Zone 2"
+      },
+      "z2_flow_temp_target": {
+        "name": "Vorlauf-Solltemperatur Zone 2"
+      },
+      "dhw_temp_target": {
+        "name": "Warmwasser-Solltemperatur"
+      },
+      "legionella_temp": {
+        "name": "Legionellenschutztemperatur"
+      },
+      "max_flow_temp": {
+        "name": "Maximale Vorlauftemperatur"
+      },
+      "min_flow_temp": {
+        "name": "Minimale Vorlauftemperatur"
+      },
+      "dhw_temp_drop": {
+        "name": "Warmwasser-Temperaturabfall"
+      },
+      "operation": {
+        "name": "Betrieb",
+        "state": {
+          "off": "Aus",
+          "dhw": "Warmwasser",
+          "heating": "Heizen",
+          "cooling": "Kühlen",
+          "frost_protection": "Frostschutz",
+          "legionella": "Legionellenschutz",
+          "heating_eco": "Heizen, Eco"
+        }
+      },
+      "z1_mode": {
+        "name": "Modus Zone 1",
+        "state": {
+          "heat_room": "Heizen, Raumtemperatur",
+          "heat_flow": "Heizen, Vorlauftemperatur",
+          "heat_curve": "Heizen, Heizkurve",
+          "cool_room": "Kühlen, Raumtemperatur",
+          "cool_flow": "Kühlen, Vorlauftemperatur",
+          "dry_up": "Estrichtrocknung",
+          "cool_curve": "Kühlen, Kühlkurve"
+        }
+      },
+      "z2_mode": {
+        "name": "Modus Zone 2",
+        "state": {
+          "heat_room": "Heizen, Raumtemperatur",
+          "heat_flow": "Heizen, Vorlauftemperatur",
+          "heat_curve": "Heizen, Heizkurve",
+          "cool_room": "Kühlen, Raumtemperatur",
+          "cool_flow": "Kühlen, Vorlauftemperatur",
+          "dry_up": "Estrichtrocknung",
+          "cool_curve": "Kühlen, Kühlkurve"
+        }
+      },
+      "dhw_mode": {
+        "name": "Warmwassermodus",
+        "state": {
+          "normal": "Normal",
+          "eco": "Eco"
+        }
+      },
+      "heat_source": {
+        "name": "Wärmequelle",
+        "state": {
+          "heatpump": "Wärmepumpe",
+          "screw_in_heater": "Einschraubheizkörper",
+          "electric_heater": "Elektroheizstab",
+          "electric_and_screw_in_heater": "Einschraubheizkörper und Elektroheizstab",
+          "boiler": "Heizkessel"
+        }
+      },
+      "flow_rate": {
+        "name": "Durchfluss"
+      },
+      "heat_output": {
+        "name": "Heizleistung (gemeldet)"
+      },
+      "thermal_power": {
+        "name": "Wärmeleistung (berechnet)"
+      },
+      "power_consumption_estimated": {
+        "name": "Leistungsaufnahme (geschätzt)"
+      },
+      "pump_speed": {
+        "name": "Pumpendrehzahl"
+      },
+      "mixing_valve_step": {
+        "name": "Stellung des Mischventils"
+      },
+      "consumed_heating_day": {
+        "name": "Energieverbrauch Heizen (letzter Tag)"
+      },
+      "consumed_cooling_day": {
+        "name": "Energieverbrauch Kühlen (letzter Tag)"
+      },
+      "consumed_dhw_day": {
+        "name": "Energieverbrauch Warmwasser (letzter Tag)"
+      },
+      "delivered_heating_day": {
+        "name": "Erzeugte Energie Heizen (letzter Tag)"
+      },
+      "delivered_cooling_day": {
+        "name": "Erzeugte Energie Kühlen (letzter Tag)"
+      },
+      "delivered_dhw_day": {
+        "name": "Erzeugte Energie Warmwasser (letzter Tag)"
+      },
+      "cop_heating_day": {
+        "name": "COP Heizen (letzter Tag)"
+      },
+      "cop_cooling_day": {
+        "name": "EER Kühlen (letzter Tag)"
+      },
+      "cop_dhw_day": {
+        "name": "COP Warmwasser (letzter Tag)"
+      },
+      "energy_day": {
+        "name": "Tag des Energieberichts"
+      },
+      "fault_code": {
+        "name": "Störungscode"
+      },
+      "controller_time": {
+        "name": "Uhr des Reglers"
+      },
+      "controller_clock_offset": {
+        "name": "Abweichung der Regleruhr"
+      },
+      "room_temp": {
+        "name": "Raumtemperatur"
+      },
+      "target_temp": {
+        "name": "Solltemperatur"
+      },
+      "mode": {
+        "name": "Modus",
+        "state": {
+          "auto": "Automatik",
+          "heat": "Heizen",
+          "dry": "Entfeuchten",
+          "cool": "Kühlen",
+          "fan_only": "Nur Lüfter"
+        }
+      },
+      "fan_speed": {
+        "name": "Lüftergeschwindigkeit",
+        "state": {
+          "auto": "Automatik",
+          "speed_1": "1",
+          "speed_2": "2",
+          "speed_3": "3",
+          "speed_4": "4",
+          "full": "Maximum"
+        }
+      },
+      "vane_vertical": {
+        "name": "Vertikale Lamelle",
+        "state": {
+          "auto": "Automatik",
+          "position_1": "1",
+          "position_2": "2",
+          "position_3": "3",
+          "position_4": "4",
+          "position_5": "5",
+          "swing": "Schwenken"
+        }
+      },
+      "vane_horizontal": {
+        "name": "Horizontale Lamelle",
+        "state": {
+          "auto": "Automatik",
+          "far_left": "Ganz links",
+          "left": "Links",
+          "center": "Mitte",
+          "right": "Rechts",
+          "far_right": "Ganz rechts",
+          "left_center": "Links-Mitte",
+          "center_right": "Mitte-rechts",
+          "left_right": "Links-rechts",
+          "left_center_right": "Links-Mitte-rechts",
+          "swing": "Schwenken"
+        }
+      },
+      "auto_mode": {
+        "name": "Status des Automatikmodus",
+        "state": {
+          "off": "Aus",
+          "switching": "Wechselt",
+          "auto_heating": "Heizen",
+          "auto_cooling": "Kühlen"
+        }
+      },
+      "power_consumption": {
+        "name": "Leistungsaufnahme"
+      },
+      "dehumidification_setting": {
+        "name": "Entfeuchtungseinstellung"
+      },
+      "error_code": {
+        "name": "Fehlercode"
+      },
+      "energy_consumed_total": {
+        "name": "Energieverbrauch"
+      },
+      "compressor_frequency": {
+        "name": "Kompressorfrequenz"
+      },
+      "runtime": {
+        "name": "Betriebsstunden"
+      },
+      "rssi": {
+        "name": "WLAN-Signal"
+      },
+      "adapter_firmware": {
+        "name": "Adapter-Firmware"
+      }
+    },
+    "binary_sensor": {
+      "power": {
+        "name": "Eingeschaltet"
+      },
+      "compressor": {
+        "name": "Kompressor"
+      },
+      "defrost": {
+        "name": "Abtauung"
+      },
+      "booster_heater_1": {
+        "name": "Zusatzheizung 1"
+      },
+      "booster_heater_2": {
+        "name": "Zusatzheizung 2"
+      },
+      "immersion_heater": {
+        "name": "Einschraubheizkörper"
+      },
+      "water_pump_1": {
+        "name": "Wasserpumpe 1"
+      },
+      "water_pump_2": {
+        "name": "Wasserpumpe 2"
+      },
+      "water_pump_3": {
+        "name": "Wasserpumpe 3"
+      },
+      "water_pump_4": {
+        "name": "Wasserpumpe 4"
+      },
+      "three_way_valve": {
+        "name": "3-Wege-Ventil"
+      },
+      "three_way_valve_2": {
+        "name": "3-Wege-Ventil 2"
+      },
+      "in1_thermostat": {
+        "name": "Thermostatanforderung IN1"
+      },
+      "in5_thermostat": {
+        "name": "Thermostatanforderung IN5"
+      },
+      "in6_thermostat": {
+        "name": "Thermostatanforderung IN6"
+      },
+      "dhw_forced": {
+        "name": "Warmwasser erzwungen"
+      },
+      "holiday": {
+        "name": "Urlaubsmodus"
+      },
+      "prohibit_dhw": {
+        "name": "Warmwasser gesperrt"
+      },
+      "prohibit_heating_z1": {
+        "name": "Heizen gesperrt Zone 1"
+      },
+      "prohibit_cooling_z1": {
+        "name": "Kühlen gesperrt Zone 1"
+      },
+      "server_control": {
+        "name": "Serversteuerung"
+      },
+      "controller_clock_out_of_sync": {
+        "name": "Regleruhr nicht synchron"
+      },
+      "operating": {
+        "name": "In Betrieb"
+      },
+      "power_saving": {
+        "name": "Energiesparen"
+      },
+      "i_see_sensor": {
+        "name": "i-See-Sensor"
+      }
+    },
+    "climate": {
+      "air_conditioner": {
+        "state_attributes": {
+          "fan_mode": {
+            "state": {
+              "auto": "Automatik",
+              "speed_1": "1",
+              "speed_2": "2",
+              "speed_3": "3",
+              "speed_4": "4",
+              "full": "Maximum"
+            }
+          },
+          "swing_mode": {
+            "state": {
+              "auto": "Automatik",
+              "position_1": "1",
+              "position_2": "2",
+              "position_3": "3",
+              "position_4": "4",
+              "position_5": "5",
+              "swing": "Schwenken"
+            }
+          },
+          "swing_horizontal_mode": {
+            "state": {
+              "auto": "Automatik",
+              "far_left": "Ganz links",
+              "left": "Links",
+              "center": "Mitte",
+              "right": "Rechts",
+              "far_right": "Ganz rechts",
+              "left_center": "Links-Mitte",
+              "center_right": "Mitte-rechts",
+              "left_right": "Links-rechts",
+              "left_center_right": "Links-Mitte-rechts",
+              "swing": "Schwenken"
+            }
+          }
+        }
+      },
+      "zone_1": {
+        "name": "Zone 1"
+      }
+    },
+    "water_heater": {
+      "hot_water": {
+        "name": "Warmwasser"
+      }
+    },
+    "switch": {
+      "dhw_forced": {
+        "name": "Warmwasser erzwungen"
+      },
+      "system_power": {
+        "name": "Anlage eingeschaltet"
+      }
+    },
+    "select": {
+      "z1_control": {
+        "name": "Regelung Zone 1",
+        "state": {
+          "room": "Raumtemperatur",
+          "flow": "Vorlauftemperatur",
+          "curve": "Heizkurve"
+        }
+      }
+    }
+  }
+}
